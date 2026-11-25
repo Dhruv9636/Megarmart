@@ -425,6 +425,11 @@ hr {
   text-align: center;
 }
 
+.HeroMeLink{
+  height: 100%;
+  width: 100%;
+}
+
 /* footer */
 
 /* Footer Global Container Box */
@@ -776,6 +781,7 @@ hr {
   cursor: pointer;
   border: 1px solid white;
   transition-duration: 0.3s;
+  /* border: none; */
 }
 
 .productImagesForViewMobile:hover {
@@ -833,7 +839,7 @@ hr {
   height: 100%;
 }
 
-.MobileInfoShort{
+.MobileInfoShort {
   /* border: 1px solid rgb(43, 43, 41); */
   display: flex;
   justify-content: space-between;
@@ -841,9 +847,7 @@ hr {
   padding: 0px 5px;
 }
 
-
-
-.mobileNameOrignal{
+.mobileNameOrignal {
   font-weight: 500;
   color: #008ecc;
   background-color: rgba(0, 0, 0, 0.08);
@@ -851,16 +855,16 @@ hr {
   border-radius: 15px;
 }
 
-.mobileRating{
+.mobileRating {
   font-size: 15px;
 }
 
-.mobileReviews{
+.mobileReviews {
   color: rgba(0, 0, 0, 0.3);
   font-weight: 500;
 }
 
-.phoneDetailedName{
+.phoneDetailedName {
   width: 100%;
   text-align: left;
   padding: 0px 8px;
@@ -868,8 +872,7 @@ hr {
   font-weight: 800;
 }
 
-
-.phoneExtraDetails{
+.phoneExtraDetails {
   width: 100%;
   display: flex;
   justify-content: left;
@@ -877,27 +880,26 @@ hr {
   margin: 12px 0px 0px 0px;
 }
 
-.PhoneActualPrise{
+.PhoneActualPrise {
   font-size: 30px;
   font-weight: 800;
   padding: 0px 5px;
 }
 
-.PhoneDiscountPriseSection{
+.PhoneDiscountPriseSection {
   font-size: 20px;
   color: rgba(0, 0, 0, 0.3);
   text-decoration: line-through;
   padding: 3px 5px;
 }
 
-.PhoneWIthAllTaxes{
+.PhoneWIthAllTaxes {
   color: green;
   font-weight: 500;
   padding: 5px 5px;
 }
 
-
-.PhoneDiscriptionInEnglish{
+.PhoneDiscriptionInEnglish {
   font-weight: 500;
   color: rgba(0, 0, 0, 0.9);
   width: 100%;
@@ -905,7 +907,7 @@ hr {
   padding: 0px 4px;
 }
 
-.PhoneColorChoose{
+.PhoneColorChoose {
   width: 100%;
   margin: 20px 0px 0px 0px;
   /* border: 2px solid orange; */
@@ -916,7 +918,7 @@ hr {
   gap: 20px;
 }
 
-.PleaseChoose{
+.PleaseChoose {
   cursor: pointer;
   width: 100%;
   color: #008ecc;
@@ -929,12 +931,12 @@ hr {
   gap: 4px;
 }
 
-.ChooseIcon{
+.ChooseIcon {
   height: 16px;
   width: 20px;
 }
 
-.ChooseButtons{
+.ChooseButtons {
   width: 100%;
   display: flex;
   justify-content: flex-start;
@@ -942,8 +944,7 @@ hr {
   gap: 10px;
 }
 
-
-.ChooseBtn{
+.ChooseBtn {
   padding: 4px 15px;
   margin: 0px 10px;
   font-size: 18px;
@@ -956,19 +957,19 @@ hr {
   transition-duration: 0.5s;
 }
 
-.ChooseBtn:focus{
+.ChooseBtn:focus {
   color: white;
   background-color: #008ecc;
 }
 
-.warranty{
+.warranty {
   width: 100%;
   margin: 15px 0px 0px 0px;
   color: #008ecc;
   font-weight: 500;
 }
 
-.buyButton{
+.buyButton {
   margin: 10px 0px 0px 0px;
   width: 100%;
   padding: 10px 10px;
@@ -977,15 +978,15 @@ hr {
   align-items: center;
 }
 
-.AddBtn{
+.AddBtn {
   background-color: orangered;
 }
 
-.buyBtn{
+.buyBtn {
   background-color: #008ecc;
 }
 
-.sameBtnvala{
+.sameBtnvala {
   color: white;
   font-size: 16px;
   font-weight: 500;
@@ -995,19 +996,18 @@ hr {
   transition-duration: 0.3s;
 }
 
-.sameBtnvala:active{
+.sameBtnvala:active {
   transform: scale(0.85);
 }
 
-
-.phoneCondition{
+.phoneCondition {
   width: 100%;
   font-size: 16px;
   color: #008ecc;
   font-weight: 500;
 }
 
-.QuantityRelated{
+.QuantityRelated {
   border: 1px solid rgba(0, 0, 0, 0.2);
   display: flex;
   justify-content: center;
@@ -1018,27 +1018,23 @@ hr {
   font-size: 20px;
 }
 
-
-.QuantityDown{
+.QuantityDown {
   font-size: 30px;
   font-weight: 500;
   cursor: pointer;
   transition-duration: 0.3s;
 }
 
-.QuantityDown:active{
+.QuantityDown:active {
   transform: scale(0.85);
 }
 
-
-
 /* ExtraProducts =>  */
-.AllMobiles{
+.AllMobiles {
   width: 100%;
 }
 
-
-.ExtraHead{
+.ExtraHead {
   width: 100%;
   text-align: left;
   padding: 0px 10px;
@@ -1053,14 +1049,13 @@ hr {
   cursor: pointer;
 }
 
-.ExtraChooseIcon{
+.ExtraChooseIcon {
   height: 20px;
   width: 20px;
   margin: 6px 0px 0px 0px;
 }
 
-
-.ExtraMobiles{
+.ExtraMobiles {
   width: 100%;
   padding: 20px 20px;
   display: flex;
@@ -1072,12 +1067,31 @@ hr {
   z-index: 1000000;
 }
 
-.SingleMobiles{
+.SingleMobiles {
   border: 2px solid green;
 }
 
+.lastBtns {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
 
+.lastButtons {
+  background-color: #008ecc;
+  color: white;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition-duration: 0.3s;
+}
 
-.phoneDetails{
-  /* background-color: #008ecc; */
+.lastButtons:active {
+  transform: scale(0.85);
 }
