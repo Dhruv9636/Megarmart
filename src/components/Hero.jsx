@@ -15,10 +15,10 @@ const Hero = ({
 }) => {
   const funck = (e) => {
     setMobileId(phoneId);
-    // localStorage.setItem('storeItem', phoneId)
-    // const newCall = localStorage.getItem('storeItem')
-    // setStoreItem(newCall)
-    console.log(phoneId)
+    localStorage.setItem('storeItem', phoneId)
+    const newCall = localStorage.getItem('storeItem')
+    setStoreItem(newCall)
+    // console.log(phoneId)
   };
 
 

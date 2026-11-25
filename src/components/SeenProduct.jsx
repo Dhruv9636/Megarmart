@@ -13,16 +13,16 @@ const SeenProduct = ({
   setMobileId
 }) => {
   const getData = async () => {
-    const Result = await fetch(`https://dummyjson.com/products/${mobileId}`);
+    const Result = await fetch(`https://dummyjson.com/products/${storeItem}`);
     const data = await Result.json();
-    console.log(data);
-console.log(mobileId)
+    // console.log(data);
+// console.log(mobileId)
     const response = await fetch(
       `https://dummyjson.com/products/category/${data.category}`
     );
 
     const responseData = await response.json();
-    console.log(storeItem)
+    // console.log(storeItem)
 
     setProduct({
       firstImg: data.images[0],

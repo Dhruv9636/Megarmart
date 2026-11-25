@@ -14,11 +14,9 @@ const ExtraProdcts = ({
 }) => {
   const update = (e) => {
     // mobileId(Phonekey);
-    // localStorage.setItem("storeItem", Phonekey);
-    // const newCall = localStorage.getItem("storeItem");
-    // setStoreItem(newCall);
-    setMobileId(Phonekey)
-    console.log(Phonekey)
+    localStorage.setItem("storeItem", Phonekey);
+    const newCall = localStorage.getItem("storeItem");
+    setStoreItem(newCall);
   };
 
   return (

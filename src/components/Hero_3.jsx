@@ -1,13 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const Hero_3 = ({ essentialImage,setMobileId, essentialName, essentialId, setStoreItemItem, storeItem }) => {
+const Hero_3 = ({ essentialImage,setMobileId, essentialName, essentialId, setStoreItemItem, storeItem, setStoreItem }) => {
     const funck = (e) => {
     setMobileId(essentialId);
-    // localStorage.setItem('storeItem', phoneId)
-    // const newCall = localStorage.getItem('storeItem')
-    // setStoreItem(newCall)
-    console.log(essentialId)
+    localStorage.setItem('storeItem', essentialId)
+    const newCall = localStorage.getItem('storeItem')
+    setStoreItem(newCall)
+    // console.log(essentialId)
   };
 
 

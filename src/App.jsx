@@ -10,6 +10,7 @@ import Footer from "./components/footer";
 import LoginPages from "./components/LoginPages";
 import SeenProduct from "./components/SeenProduct";
 import { Route, Routes } from "react-router-dom";
+import AllProducts from "./components/AllProducts";
 
 const App = () => {
   const getDailyEssentials = async () => {
@@ -50,6 +51,7 @@ const App = () => {
   const [showLogin, setShowLogin] = useState(false);
   const [LeftP, setLeftP] = useState("-250px");
   const [showDetails, setShowDetails] = useState(false);
+  const [extra, setExtra] = useState(false);
 
   const [products, setProduct] = useState([]);
   const [essentials, setEssentials] = useState([]);
@@ -78,7 +80,8 @@ const App = () => {
   return (
     <>
       <Navbar openLogin={() => setShowLogin(true)} Left={LeftP} />
-      <Routes>
+        <AllProducts />
+      {/* <Routes>
         <Route
           path="/Details"
           element={
@@ -92,11 +95,12 @@ const App = () => {
             />
           }
         />
-        <Route
-          path="/logIn"
+
+        <Route path="/logIn"
           element={<LoginPages openLogin={() => setShowLogin(false)} />}
-        />
+           />
       </Routes>
+      
 
       <hr />
 
@@ -184,8 +188,8 @@ const App = () => {
       </div>
       <br />
       <br />
-      <Footer />
-      {/* <SeenProduct SamanDetail={mobilesId} mobileId={setMobilesId} /> */}
+      <Footer /> */}
+      
     </>
   );
 };
