@@ -5,11 +5,11 @@ const Hero_2 = ({ productName, productImage, productId, setAllProductsId }) => {
   const funkcsk = (e) => {
     // setAllProductsId(productId)
     
-    localStorage.setItem('newItem', productId)
+    localStorage.setItem('newItem', productName)
     let ItemsIn = localStorage.getItem('newItem')
     setAllProductsId(ItemsIn)
-    console.log(ItemsIn)
-    console.log(productId)
+    // console.log(ItemsIn)
+    // console.log(productId)
   };
   return (
     

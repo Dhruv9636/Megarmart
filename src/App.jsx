@@ -23,15 +23,15 @@ const App = () => {
   };
 
   const getProducts = async () => {
-    const result = await fetch(
-      // "https://dummyjson.com/products/category/groceries"
-      `https://dummyjson.com/products/${allProductsId}`
-    );
-    console.log()
-    const data = await result.json();
-    const newProduct = await fetch(`https://dummyjson.com/products/category/${data.category}`)
+    // const result = await fetch(
+    //   // "https://dummyjson.com/products/category/groceries"
+    //   `https://dummyjson.com/products/${allProductsId}`
+    // );
+    // // console.log()
+    // const data = await result.json();
+    const newProduct = await fetch(`https://dummyjson.com/products/category/${allProductsId}`)
     const finalProduct = await newProduct.json()
-    console.log(finalProduct)
+    // console.log(finalProduct)
     // console.log(allProductsId)
     setWholeProdcts(finalProduct.products);
     // console.log(data.products)
@@ -92,21 +92,21 @@ const App = () => {
 
   useEffect(() => {
     getProducts()
-    console.log(allProductsId)
+    // console.log(allProductsId)
   }, [allProductsId])
 
 
 
   const buttons = [
-    "Groceries",
-    "Premium Fruits",
-    "Home & Kitchen",
-    "Fashion",
-    "Electronics",
-    "Beauty",
-    "Home Improvement",
-    "Sports, Toys & Luggage",
-  ];
+  "smartphones",
+  "groceries",
+  "mens-shirts",
+  "beauty",
+  "kitchen-accessories",
+  "mobile-accessories",
+  "mens-shoes",
+  "furniture"
+];
 
   return (
     <>
@@ -137,7 +137,8 @@ const App = () => {
 
       <div className="myBtns">
         {buttons.map((came, index) => (
-          <Dropdowns key={index} came={came} />
+          <Dropdowns key={index} came={came} setAllProductsId={setAllProductsId}
+ />
         ))}
       </div>
       <hr />

@@ -128,6 +128,14 @@ button {
   width: 10px;
 }
 
+
+.jushowOff{
+  height: 100%;
+  width: 100%;
+}
+
+
+
 .myBtns {
   width: 100%;
   display: flex;
@@ -1199,6 +1207,7 @@ hr {
   height: 100%;
   width: 100%;
 }
+
 
 .androidPriseSection {
   /* border: 1px solid red; */
