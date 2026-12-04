@@ -7,7 +7,7 @@ const Dropdowns = ({ came, setAllProductsId }) => {
      localStorage.setItem('newItem', came)
     let ItemsIn = localStorage.getItem('newItem')
     setAllProductsId(ItemsIn)
-    console.log(ItemsIn)
+    // console.log(ItemsIn)
   };
   return (
     <div className='showOff' onClick={funk}>

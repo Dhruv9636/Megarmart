@@ -12,7 +12,7 @@ const AllProducts = ({
   setStoreItem,
 }) => {
   const funk = () => {
-    console.log(productKiId);
+    // console.log(productKiId);
     localStorage.setItem("storeItem", productKiId);
     setStoreItem(localStorage.getItem("storeItem"));
   };

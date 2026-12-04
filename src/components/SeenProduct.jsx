@@ -45,7 +45,7 @@ const SeenProduct = ({
 
     // console.log(responseData)
     setPhoneKiDetails(responseData.products);
-    console.log(responseData.products);
+    // console.log(responseData.products);
     setImgUrl(data.images[0]);
   };
 

@@ -11,6 +11,7 @@ import LoginPages from "./components/LoginPages";
 import SeenProduct from "./components/SeenProduct";
 import { Route, Routes } from "react-router-dom";
 import AllProducts from "./components/AllProducts";
+import AllCategoryProducts from "./components/AllCategoryProducts";
 
 const App = () => {
   const getDailyEssentials = async () => {
@@ -27,6 +28,7 @@ const App = () => {
     );
     const finalProduct = await newProduct.json();
     setWholeProdcts(finalProduct.products);
+    // console.log(finalProduct)
   };
 
   const getProduct = async () => {
@@ -48,13 +50,14 @@ const App = () => {
     setMobiles(data.products);
   };
 
-  const [mobilesId, setMobilesId] = useState();
+  const getAllProducts = async () => {
+    const response = await fetch("https://dummyjson.com/products?limit=0");
+    const data = await response.json();
+    // console.log(data)
+    setSabhiProducts(data.products);
+  };
 
-  useEffect(() => {
-    getDailyEssentials();
-    getProduct();
-    getMobiles();
-  }, []);
+  const [mobilesId, setMobilesId] = useState();
 
   const [showLogin, setShowLogin] = useState(false);
   const [LeftP, setLeftP] = useState("-250px");
@@ -65,13 +68,25 @@ const App = () => {
   const [essentials, setEssentials] = useState([]);
   const [mobiles, setMobiles] = useState([]);
   const [wholeProducts, setWholeProdcts] = useState([]);
+  const [sabhiProducts, setSabhiProducts] = useState([]);
+  const [sabhiProductsDetails, setSabhiProductsDetails] = useState(9);
   const [allProductsId, setAllProductsId] = useState(() => {
     return localStorage.getItem("newItem");
   });
-
+  setSabhiProductsDetails;
   const [storeItem, setStoreItem] = useState(() => {
     return localStorage.getItem("storeItem");
   });
+
+  useEffect(() => {
+    getDailyEssentials();
+    getProduct();
+    getMobiles();
+  }, []);
+
+  useEffect(() => {
+    getAllProducts();
+  }, [sabhiProductsDetails]);
 
   useEffect(() => {
     getProducts();
@@ -92,7 +107,28 @@ const App = () => {
     <>
       <Navbar openLogin={() => setShowLogin(true)} Left={LeftP} />
 
-      <Routes>
+     
+
+      <br />
+      <hr />
+
+      <div className="myBtns">
+        {buttons.map((came, index) => (
+          <Dropdowns
+            key={index}
+            came={came}
+            setAllProductsId={setAllProductsId}
+          />
+        ))}
+      </div>
+      <hr />
+      <br />
+
+      {/* <button onClick={AllProducts}>clickl me </button> */}
+
+       <Routes>
+
+        <Route path="/" element={null} />
         <Route
           path="/Details"
           element={
@@ -110,26 +146,75 @@ const App = () => {
           path="/logIn"
           element={<LoginPages openLogin={() => setShowLogin(false)} />}
         />
-      </Routes>
 
-      <br />
-      <hr />
-
-      <div className="myBtns">
-        {buttons.map((came, index) => (
-          <Dropdowns
-            key={index}
-            came={came}
-            setAllProductsId={setAllProductsId}
-          />
-        ))}
-      </div>
-      <hr />
-      <br />
-
-      <Routes>
+        <Route
+          path="AllProducts"
+          element={
+            <div className="ProductInAll">
+              {sabhiProducts.map((products, idxn) => (
+                <AllCategoryProducts
+                key={idxn}
+                  productMeImage={products.images[0]}
+                  productName={products.title.split(" ").slice(0, 2).join(" ")}
+                  productPrice={Math.floor(products.price * 93.97)}
+                  productDiscount={Math.floor(
+                    products.price * 93.97 +
+                      products.discountPercentage * 93.97,
+                  )}
+                  productSave={Math.floor(products.discountPercentage * 93.97)}
+                />
+              ))}
+            </div>
+          }
+        />
         <Route
           path="/Products"
+          element={
+            <div className="productsInWorld">
+              {wholeProducts.map((products, idx) => (
+                <AllProducts
+                key={idx}
+                  productKiId={products.id}
+                  productMeImage={products.images[0]}
+                  ProductKaName={products.title}
+                  productKaPrice={Math.floor(products.price * 93.97)}
+                  productKiChhoot={Math.floor(
+                    products.price * 93.97 +
+                      products.discountPercentage * 93.97,
+                  )}
+                  productMeSave={Math.floor(
+                    products.discountPercentage * 93.97,
+                  )}
+                  setStoreItem={setStoreItem}
+                />
+              ))}
+            </div>
+          }
+        />
+      </Routes>
+
+      {/* <Routes>
+        <Route
+          path="AllProducts"
+          element={
+            <div className="ProductInAll">
+              {sabhiProducts.map((products, idxn) => (
+                <AllCategoryProducts
+                  productMeImage={products.images[0]}
+                  productName={products.title.split(" ").slice(0, 2).join(" ")}
+                  productPrice={Math.floor(products.price * 93.97)}
+                  productDiscount={Math.floor(
+                    products.price * 93.97 +
+                      products.discountPercentage * 93.97,
+                  )}
+                  productSave={Math.floor(products.discountPercentage * 93.97)}
+                />
+              ))}
+            </div>
+          }
+        />
+        <Route
+          path="Products"
           element={
             <div className="productsInWorld">
               {wholeProducts.map((products, idx) => (
@@ -151,13 +236,17 @@ const App = () => {
             </div>
           }
         />
-      </Routes>
+      </Routes> */}
 
       <div className="hero">
         <div className="smartPhone">
           <HeroSectionNavbar
             text="Grab the best deal on"
             blueText="Smartphones"
+            came='smartphones'
+            setAllProductsId={setAllProductsId}
+            setSabhiProductsDetails={setSabhiProductsDetails}
+            page="/Products"
           />
 
           <div className="AllPhones">
@@ -189,7 +278,12 @@ const App = () => {
 
       <div className="hero">
         <div className="smartPhone">
-          <HeroSectionNavbar text="Shop From" blueText="Top Categories" />
+          <HeroSectionNavbar
+            text="Shop From"
+            blueText="Top Categories"
+            page="/AllProducts"
+            setSabhiProductsDetails={setSabhiProductsDetails}
+          />
           <div className="AllProducts">
             {products.map((products, indx) => (
               <Hero_2
@@ -208,11 +302,16 @@ const App = () => {
 
       <div className="hero">
         <div className="smartPhone">
-          <HeroSectionNavbar text="Daily" blueText="Essentials" />
+          <HeroSectionNavbar
+            text="Daily"
+            blueText="Essentials"
+            page="/AllProducts"
+            setSabhiProductsDetails={setSabhiProductsDetails}
+          />
           <div className="AllEssentials">
-            {essentials.map((essentials, indsx) => (
+            {essentials.map((essentials, indsxg) => (
               <Hero_3
-                key={indsx}
+                key={indsxg}
                 essentialId={essentials.id}
                 essentialName={essentials.title}
                 essentialImage={essentials.images[0]}

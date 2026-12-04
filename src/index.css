@@ -186,6 +186,16 @@ hr {
   color: rgb(18, 143, 245);
 }
 
+
+.sabhiViewInTheWorld {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
 .viewBtn {
   display: flex;
   justify-content: center;
@@ -194,6 +204,8 @@ hr {
   padding-bottom: 7px;
   font-weight: 500;
   cursor: pointer;
+  /* height: 100%;
+  width: 100%; */
 }
 
 .viewBtnSign {
@@ -1255,4 +1267,29 @@ hr {
   display: flex;
   justify-content: left;
   /* border: 2px solid black; */
+}
+
+
+
+
+
+
+
+/* All Products */
+
+
+.ProductInAll{
+  width: 100%;
+  /* border: 2px solid black; */
+  padding: 10px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 10px 40px;
+  z-index: 110;
+  position: absolute;
+  background-color: white;
+  /* top: ; */
 }
