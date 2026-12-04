@@ -181,7 +181,7 @@ const SeenProduct = ({
                 +
               </button>
             </div>
-            <button className="AddBtn sameBtnvala">Add To Card</button>
+            <button className="AddBtn sameBtnvala">Add To Cart</button>
             <button className="buyBtn sameBtnvala">Buy Now</button>
           </div>
         </div>
