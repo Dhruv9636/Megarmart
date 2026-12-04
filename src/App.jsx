@@ -13,7 +13,6 @@ import { Route, Routes } from "react-router-dom";
 import AllProducts from "./components/AllProducts";
 
 const App = () => {
-
   const getDailyEssentials = async () => {
     const result = await fetch(
       "https://dummyjson.com/products/category/groceries?limit=9",
@@ -23,19 +22,11 @@ const App = () => {
   };
 
   const getProducts = async () => {
-    // const result = await fetch(
-    //   // "https://dummyjson.com/products/category/groceries"
-    //   `https://dummyjson.com/products/${allProductsId}`
-    // );
-    // // console.log()
-    // const data = await result.json();
-    const newProduct = await fetch(`https://dummyjson.com/products/category/${allProductsId}`)
-    const finalProduct = await newProduct.json()
-    // console.log(finalProduct)
-    // console.log(allProductsId)
+    const newProduct = await fetch(
+      `https://dummyjson.com/products/category/${allProductsId}`,
+    );
+    const finalProduct = await newProduct.json();
     setWholeProdcts(finalProduct.products);
-    // console.log(data.products)
-    // console.log(products[0].images[0])
   };
 
   const getProduct = async () => {
@@ -54,7 +45,6 @@ const App = () => {
       "https://dummyjson.com/products/category/smartphones?limit=7",
     );
     const data = await response.json();
-    // console.log(data.products)
     setMobiles(data.products);
   };
 
@@ -63,10 +53,8 @@ const App = () => {
   useEffect(() => {
     getDailyEssentials();
     getProduct();
-    // getProducts();
     getMobiles();
   }, []);
-
 
   const [showLogin, setShowLogin] = useState(false);
   const [LeftP, setLeftP] = useState("-250px");
@@ -78,35 +66,27 @@ const App = () => {
   const [mobiles, setMobiles] = useState([]);
   const [wholeProducts, setWholeProdcts] = useState([]);
   const [allProductsId, setAllProductsId] = useState(() => {
-    return localStorage.getItem('newItem')
+    return localStorage.getItem("newItem");
   });
-
-  // const [storeItem, setStoreItem] = useState()
 
   const [storeItem, setStoreItem] = useState(() => {
     return localStorage.getItem("storeItem");
   });
-  // const [storeItemItem, setStoreItemItem] = useState(() => {
-  //   return localStorage.getItem("storeItemItem");
-  // });
 
   useEffect(() => {
-    getProducts()
-    // console.log(allProductsId)
-  }, [allProductsId])
-
-
+    getProducts();
+  }, [allProductsId]);
 
   const buttons = [
-  "smartphones",
-  "groceries",
-  "mens-shirts",
-  "beauty",
-  "kitchen-accessories",
-  "mobile-accessories",
-  "mens-shoes",
-  "furniture"
-];
+    "smartphones",
+    "groceries",
+    "mens-shirts",
+    "beauty",
+    "kitchen-accessories",
+    "mobile-accessories",
+    "mens-shoes",
+    "furniture",
+  ];
 
   return (
     <>
@@ -122,55 +102,56 @@ const App = () => {
               setMobileId={setMobilesId}
               mobileId={mobilesId}
               setStoreItem={setStoreItem}
-              // storeItemItem={storeItemItem}
             />
           }
         />
 
-        <Route path="/logIn"
+        <Route
+          path="/logIn"
           element={<LoginPages openLogin={() => setShowLogin(false)} />}
-           />
+        />
       </Routes>
-      
-{/* <br /> */}
+
+      <br />
       <hr />
 
       <div className="myBtns">
         {buttons.map((came, index) => (
-          <Dropdowns key={index} came={came} setAllProductsId={setAllProductsId}
- />
+          <Dropdowns
+            key={index}
+            came={came}
+            setAllProductsId={setAllProductsId}
+          />
         ))}
       </div>
       <hr />
       <br />
 
-
-
-
-
-
       <Routes>
-        <Route path="/Products"
-        element={<div className="productsInWorld">
-        {
-          wholeProducts.map((products, idx) => (
-            <AllProducts
-            productKiId={products.id}
-                productMeImage={products.images[0]}
-                ProductKaName={products.title}
-                productKaPrice={Math.floor(products.price*93.97)}
-                productKiChhoot={Math.floor(products.price*93.97+products.discountPercentage*93.97)}
-                productMeSave={Math.floor(products.discountPercentage*93.97)}
-                setStoreItem={setStoreItem}
-             />
-          ))
-        }
-      </div>} />
+        <Route
+          path="/Products"
+          element={
+            <div className="productsInWorld">
+              {wholeProducts.map((products, idx) => (
+                <AllProducts
+                  productKiId={products.id}
+                  productMeImage={products.images[0]}
+                  ProductKaName={products.title}
+                  productKaPrice={Math.floor(products.price * 93.97)}
+                  productKiChhoot={Math.floor(
+                    products.price * 93.97 +
+                      products.discountPercentage * 93.97,
+                  )}
+                  productMeSave={Math.floor(
+                    products.discountPercentage * 93.97,
+                  )}
+                  setStoreItem={setStoreItem}
+                />
+              ))}
+            </div>
+          }
+        />
       </Routes>
-
-
-
-
 
       <div className="hero">
         <div className="smartPhone">
@@ -194,7 +175,6 @@ const App = () => {
                   Math.floor(mobile.price * 93.77) +
                   Math.floor(mobile.discountPercentage * 93.77)
                 }
-
                 mobileId={mobilesId}
                 setMobileId={setMobilesId}
                 openDetails={() => setShowDetails(true)}
@@ -218,7 +198,6 @@ const App = () => {
                 productName={products.category}
                 productImage={products.images[0]}
                 setAllProductsId={setAllProductsId}
-                // setStoreItemItem={setStoreItemItem}
               />
             ))}
           </div>
@@ -237,11 +216,10 @@ const App = () => {
                 essentialId={essentials.id}
                 essentialName={essentials.title}
                 essentialImage={essentials.images[0]}
-                // setStoreItemItem={setStoreItemItem}
                 storeItem={storeItem}
                 setStoreItem={setStoreItem}
-              setMobileId={setMobilesId}
-              mobileId={mobilesId}
+                setMobileId={setMobilesId}
+                mobileId={mobilesId}
               />
             ))}
           </div>

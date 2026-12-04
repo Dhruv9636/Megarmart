@@ -82,8 +82,6 @@ button {
   align-items: center;
 }
 
-
-
 .same {
   display: flex;
   justify-content: center;
@@ -116,6 +114,8 @@ button {
   border: none;
   outline: none;
   transition-duration: 0.3s;
+  color: #008ecc;
+  font-weight: 500;
 }
 
 .btns:focus {
@@ -128,13 +128,10 @@ button {
   width: 10px;
 }
 
-
-.jushowOff{
+.jushowOff {
   height: 100%;
   width: 100%;
 }
-
-
 
 .myBtns {
   width: 100%;
@@ -452,7 +449,7 @@ hr {
   text-align: center;
 }
 
-.HeroMeLink{
+.HeroMeLink {
   height: 100%;
   width: 100%;
 }
@@ -1061,9 +1058,7 @@ hr {
   width: 100%;
 }
 
-.seenProduct
-
-.ExtraHead {
+.seenProduct .ExtraHead {
   width: 100%;
   text-align: left;
   padding: 0px 10px;
@@ -1125,10 +1120,6 @@ hr {
   transform: scale(0.85);
 }
 
-
-
-
-
 .productsInWorld {
   /* border: 2px solid black; */
   width: 100%;
@@ -1149,14 +1140,10 @@ hr {
   /* scrollbar-width: 0px; */
 }
 
-.juphoneKiAllDetails{
+.juphoneKiAllDetails {
   height: 100%;
   width: 100%;
 }
-
-
-
-
 
 /* .phoneKiAllDetails{
   border: 1px solid rgb(104, 104, 104);
@@ -1164,7 +1151,6 @@ hr {
   height: 40%;
   width: 15%;
 } */
-
 
 .phoneKiAllDetails {
   border: 1px solid rgba(0, 0, 0, 0.05);
@@ -1188,8 +1174,6 @@ hr {
   box-shadow: 0px 3px 10px 4px rgba(0, 0, 0, 0.05);
 }
 
-
-
 .androidImage {
   /* border: 1px solid red; */
   height: 60%;
@@ -1208,7 +1192,6 @@ hr {
   width: 100%;
 }
 
-
 .androidPriseSection {
   /* border: 1px solid red; */
   display: flex;
@@ -1218,13 +1201,6 @@ hr {
   gap: 3px;
   height: 35%;
 }
-
-
-
-
-
-
-
 
 .androidName {
   font-size: 12px;
@@ -1275,7 +1251,7 @@ hr {
   border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.acurate{
+.acurate {
   display: flex;
   justify-content: left;
   /* border: 2px solid black; */
