@@ -97,7 +97,7 @@ const SeenProduct = ({ mobileId, storeItem, setStoreItem, setMobileId }) => {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:items-start lg:gap-8 lg:px-8">
         {/* ---------- Main image (mobile: top, desktop: middle) ---------- */}
         <div className="order-1 flex w-full items-center justify-center rounded-xl bg-white lg:order-2 lg:w-[52%]">
-          <div className="flex aspect-square w-full max-w-[520px] items-center justify-center p-4">
+          <div className="flex aspect-square w-full max-w-130 items-center justify-center p-4">
             {imgUrl ? (
               <img
                 key={imgUrl}
@@ -138,7 +138,7 @@ const SeenProduct = ({ mobileId, storeItem, setStoreItem, setMobileId }) => {
         <div className="order-3 w-full lg:w-[38%]">
           {/* Brand + rating */}
           <div className="flex items-center justify-between gap-2 px-1">
-            <p className="rounded-2xl bg-black/[0.08] px-2 py-1 text-xs font-medium text-brand">
+            <p className="rounded-2xl bg-black/8 px-2 py-1 text-xs font-medium text-brand">
               {product.phoneKaBrand || product.category || "MegaMart"}
             </p>
             <p className="flex items-center gap-1 text-sm">
@@ -232,7 +232,7 @@ const SeenProduct = ({ mobileId, storeItem, setStoreItem, setMobileId }) => {
               </button>
             </div>
 
-            <div className="flex flex-1 gap-3 sm:max-w-[340px]">
+            <div className="flex flex-1 gap-3 sm:max-w-85">
               <button
                 type="button"
                 onClick={handleAddToCart}
