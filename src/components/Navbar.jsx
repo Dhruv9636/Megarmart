@@ -1,117 +1,215 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
-  ListSortDescending,
+  Menu,
   Search,
   List,
   ShoppingCart,
   User,
+  X,
 } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
-const Navbar = ({ Left, setleft }) => {
-  const [left, setLeft] = useState("-250px");
+const CATEGORIES = [
+  "All Categories",
+  "Alexa Skills",
+  "Amazon Devices",
+  "Amazon Fashion",
+  "Amazon Pharmacy",
+  "Appliances",
+  "Apps & Games",
+  "Audible Audiobooks",
+  "Baby",
+  "Beauty",
+  "Books",
+  "Car & Motorbike",
+  "Clothing & Accessories",
+  "Collectibles",
+  "Computers & Accessories",
+  "Deals",
+  "Electronics",
+  "Furniture",
+  "Garden & Outdoors",
+  "Gift Cards",
+  "Grocery & Gourmet Foods",
+  "Health & Personal Care",
+  "Home & Kitchen",
+  "Industrial & Scientific",
+  "Jewellery",
+  "Kindle Store",
+  "Luggage & Bags",
+  "Luxury Beauty",
+  "Movies & TV Shows",
+  "MP3 Music",
+  "Music",
+  "Musical Instruments",
+  "Office Products",
+  "Pet Supplies",
+  "Prime Video",
+  "Shoes & Handbags",
+  "Software",
+  "Sports, Fitness & Outdoors",
+  "Subscribe & Save",
+  "Tools & Home Improvement",
+  "Toys & Games",
+  "Under ₹500",
+  "Video Games",
+  "Watches",
+];
+
+const Navbar = () => {
+  const navigate = useNavigate();
+  const { totalItems } = useCart();
+
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  /* ---------- Search submit ---------- */
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    navigate(`/Search?q=${encodeURIComponent(trimmed)}`);
+    setIsDrawerOpen(false);
+  };
+
   return (
-    <nav className="nav">
-      <div className="juNav">
-        <button
-          onClick={() => {
-            setLeft("0px");
-          }}
-        >
-          <ListSortDescending className="listIcon" />
-        </button>
+    <>
+      {/* ================= NAVBAR ================= */}
+      <nav className="sticky top-0 z-50 flex w-full flex-wrap items-center justify-between gap-3 border-b border-black/5 bg-white px-4 py-2 sm:px-6 lg:px-10">
+        {/* Left: hamburger + logo */}
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            aria-label="Open categories menu"
+            onClick={() => setIsDrawerOpen(true)}
+            className="rounded-md p-0.5 transition hover:bg-black/10"
+          >
+            <Menu className="h-[30px] w-[30px] rounded-md bg-black/5 p-[3px] text-brand-light" />
+          </button>
 
-        <div name="" id="gogo" style={{ left: left }}>
-          <div className="sure">
-            <p>catagories</p>
-            <button
-              className="cancleBtn"
-              onClick={() => {
-                setLeft(Left);
-              }}
-            >
-              X
-            </button>
-          </div>
-          <p className="popo">All Categories</p>
-          <p className="popo">Alexa Skills</p>
-          <p className="popo">Amazon Devices</p>
-          <p className="popo">Amazon Fashion</p>
-          <p className="popo">Amazon Pharmacy</p>
-          <p className="popo">Appliances</p>
-          <p className="popo">Apps &amp; Games</p>
-          <p className="popo">Audible Audiobooks</p>
-          <p className="popo">Baby</p>
-          <p className="popo">Beauty</p>
-          <p className="popo">Books</p>
-          <p className="popo">Car &amp; Motorbike</p>
-          <p className="popo">Clothing &amp; Accessories</p>
-          <p className="popo">Collectibles</p>
-          <p className="popo">Computers &amp; Accessories</p>
-          <p className="popo">Deals</p>
-          <p className="popo">Electronics</p>
-          <p className="popo">Furniture</p>
-          <p className="popo">Garden &amp; Outdoors</p>
-          <p className="popo">Gift Cards</p>
-          <p className="popo">Grocery &amp; Gourmet Foods</p>
-          <p className="popo">Health &amp; Personal Care</p>
-          <p className="popo">Home &amp; Kitchen</p>
-          <p className="popo">Industrial &amp; Scientific</p>
-          <p className="popo">Jewellery</p>
-          <p className="popo">Kindle Store</p>
-          <p className="popo">Luggage &amp; Bags</p>
-          <p className="popo">Luxury Beauty</p>
-          <p className="popo">Movies &amp; TV Shows</p>
-          <p className="popo">MP3 Music</p>
-          <p className="popo">Music</p>
-          <p className="popo">Musical Instruments</p>
-          <p className="popo">Office Products</p>
-          <p className="popo">Pet Supplies</p>
-          <p className="popo">Prime Video</p>
-          <p className="popo">Shoes &amp; Handbags</p>
-          <p className="popo">Software</p>
-          <p className="popo">Sports, Fitness &amp; Outdoors</p>
-          <p className="popo">Subscribe &amp; Save</p>
-          <p className="popo">Tools &amp; Home Improvement</p>
-          <p className="popo">Toys &amp; Games</p>
-          <p className="popo">Under ₹500</p>
-          <p className="popo">Video Games</p>
-          <p className="popo">Watches</p>
-        </div>
-
-        <Link to="/">
-          <h2 className="head">MegaMart</h2>
-        </Link>
-      </div>
-
-      <div className="part-2">
-        <div className="search">
-          <Search className="icons" />
-          <input
-            className="inp"
-            type="text"
-            placeholder="type here something..."
-          />
-          <List className="icons" />
-        </div>
-
-        <div className="shop-related">
-          <Link to="/logIn">
-            <button className="account same">
-              <User className="icons" />
-              <p className="sign">Sign Up/Sign In</p>
-            </button>
+          <Link to="/">
+            <h2 className="cursor-pointer text-xl font-semibold text-brand-light sm:text-[25px]">
+              MegaMart
+            </h2>
           </Link>
+        </div>
 
-          <p className="devider">|</p>
+        {/* Right: search + account + cart */}
+        <div className="flex w-full items-center justify-between gap-3 md:w-auto md:flex-1 md:justify-end md:gap-6 lg:max-w-[60%]">
+          {/* Search form — Enter dabao ya icon click karo */}
+          <form
+            onSubmit={handleSearch}
+            role="search"
+            className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg bg-black/5 px-3 py-1 transition focus-within:ring-2 focus-within:ring-brand/30 md:flex-none md:px-[15px]"
+          >
+            <button
+              type="submit"
+              aria-label="Search products"
+              className="shrink-0"
+            >
+              <Search className="h-5 w-5 text-brand-light transition hover:scale-110" />
+            </button>
 
-          <button className="shop same">
-            <ShoppingCart className="icons" />
-            <p className="cart">Cart</p>
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="type here something..."
+              aria-label="Search products"
+              className="h-10 w-full min-w-0 appearance-none border-none bg-transparent text-sm outline-none md:w-[350px] [&::-webkit-search-cancel-button]:hidden"
+            />
+
+            {/* Clear button jab kuch type kiya ho */}
+            {query ? (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setQuery("")}
+                className="shrink-0 rounded-full p-0.5 text-black/40 transition hover:bg-black/10 hover:text-black"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            ) : (
+              <List className="hidden h-5 w-5 shrink-0 text-brand-light sm:block" />
+            )}
+          </form>
+
+          {/* Account + Cart */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <Link to="/logIn">
+              <button
+                type="button"
+                className="flex items-center justify-center gap-1.5 text-[13px] font-semibold text-ink transition hover:text-brand sm:text-sm"
+              >
+                <User className="h-5 w-5 text-brand-light" />
+                <span className="hidden sm:inline">Sign Up/Sign In</span>
+              </button>
+            </Link>
+
+            <p className="hidden text-lg text-black/30 sm:block">|</p>
+
+            {/* Cart with live badge */}
+            <Link
+              to="/Cart"
+              className="flex items-center justify-center gap-1.5 text-[13px] font-semibold text-ink transition hover:text-brand sm:text-sm"
+            >
+              <span className="relative">
+                <ShoppingCart className="h-5 w-5 text-brand-light" />
+                {totalItems > 0 && (
+                  <span className="absolute -right-2 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-orange-600 px-1 text-[10px] font-bold leading-none text-white">
+                    {totalItems > 99 ? "99+" : totalItems}
+                  </span>
+                )}
+              </span>
+              <span className="hidden sm:inline">Cart</span>
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* ================= MOBILE DRAWER ================= */}
+      <div
+        onClick={() => setIsDrawerOpen(false)}
+        className={`fixed inset-0 z-[90] bg-black/40 transition-opacity duration-300 lg:hidden ${
+          isDrawerOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-[100] flex w-[250px] flex-col bg-white shadow-2xl transition-transform duration-300 lg:hidden ${
+          isDrawerOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <div className="flex w-full items-center justify-between border-b border-black/5 px-5 py-4">
+          <p className="text-sm font-semibold uppercase tracking-wide text-black/60">
+            Categories
+          </p>
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setIsDrawerOpen(false)}
+            className="rounded-md p-1 text-xl font-semibold leading-none transition hover:bg-black/5"
+          >
+            <X className="h-5 w-5" />
           </button>
         </div>
-      </div>
-    </nav>
+
+        <div className="no-scrollbar flex-1 overflow-y-auto py-2">
+          {CATEGORIES.map((category) => (
+            <p
+              key={category}
+              onClick={() => setIsDrawerOpen(false)}
+              className="cursor-pointer px-5 py-2 text-sm text-black/80 transition hover:bg-brand/10 hover:text-brand"
+            >
+              {category}
+            </p>
+          ))}
+        </div>
+      </aside>
+    </>
   );
 };
 
