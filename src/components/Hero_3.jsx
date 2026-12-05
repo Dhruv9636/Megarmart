@@ -23,7 +23,7 @@ const Hero_3 = ({
         to="/Details"
         className="flex h-full w-full flex-col items-center justify-center"
       >
-        <div className="flex h-24 w-full items-center justify-center rounded-lg bg-black/5 p-2 transition duration-300 group-hover:scale-[1.04] group-hover:border group-hover:border-brand-light group-hover:shadow-md sm:h-28">
+        <div className="flex h-24 w-full border border-black/5 items-center justify-center rounded-lg bg-black/5 p-2 transition duration-300 group-hover:scale-[1.04] group-hover:border group-hover:border-brand-light group-hover:shadow-md sm:h-28">
           <img
             src={essentialImage}
             alt={essentialName}
